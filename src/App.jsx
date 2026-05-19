@@ -51,17 +51,14 @@ ${avoid}
 RULES: Exactly 2 sentences. Casual and genuine. Mention 1 keyword naturally. No hashtags, no emojis, no quotes around text.
 Return ONLY the review.`;
 
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+  const res = await fetch("/api/generate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "claude-sonnet-4-20250514",
-      max_tokens: 120,
-      messages: [{ role: "user", content: prompt }]
-    })
+    body: JSON.stringify({ prompt })
   });
   const data = await res.json();
-  return data.content?.[0]?.text?.trim() || "";
+  if (data.error) throw new Error(data.error);
+  return data.text || "";
 }
 
 // ─── STARS ────────────────────────────────────────────────────────────────────
